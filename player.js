@@ -15,7 +15,7 @@
     layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
     onLoad: () => {
       r.resizeDrawingSurfaceToCanvas();
-      whenPainted(canvas, () => { canvas.style.opacity = 1; });
+      canvas.style.opacity = 1; // poster covers the download only, the Rive splash stays visible
     },
     onLoadError: (e) => { el.dataset.error = String(e); console.error('rive load error', e); },
   });

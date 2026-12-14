@@ -4,7 +4,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden}
 #frame canvas{position:absolute;display:block;opacity:0;transition:opacity .35s}
 #fallback{font:600 15px/1.4 Inter,system-ui,sans-serif;color:#0e1a2b;display:none;height:100%;align-items:center;justify-content:center}
 </style></head><body><div id="frame" role="img"><canvas id="c"></canvas><div id="fallback"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.49.4/rive.js"></script><script src="reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.49.4/rive.js"></script>
 <script>
 // Shows only the tank from the gauge artboard, driven by ?status= (and optional ?level=).
 const A={w:1200,h:900},V={x:92,y:218,w:440,h:490};
@@ -24,5 +24,5 @@ function fail(){c.style.display='none';const f=document.getElementById('fallback
 fit();addEventListener('resize',fit);
 if(!window.rive)fail();else r=new rive.Rive({src:'tank_gauge.riv',canvas:c,autoplay:true,autoBind:true,stateMachine:'Drop',shouldDisableRiveListeners:true,
  layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.Center}),
- onLoad(){fit();set(q.get('status'),q.get('level'));whenPainted(c,()=>{c.style.opacity=1})},onLoadError:fail});
+ onLoad(){fit();set(q.get('status'),q.get('level'));c.style.opacity=1},onLoadError:fail});
 </script></body></html>
