@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><script>/* threads for the live voice on static hosts; reloads once, before anything downloads */
+if(!crossOriginIsolated&&navigator.serviceWorker&&isSecureContext&&!sessionStorage.pipCoi){const go=()=>{sessionStorage.pipCoi=1;location.reload()};navigator.serviceWorker.register('coi-sw.js').then(r=>{if(r.active)go();else{const w=r.installing||r.waiting;w&&w.addEventListener('statechange',()=>w.state==='activated'&&go())}}).catch(()=>{})}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talk to Pip</title><meta name="description" content="A voice agent that hears, thinks and speaks inside your browser tab. Character, lighting and lip-sync in Rive."><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(Inter.ttf);font-weight:100 900;font-display:swap}
+:root{--bg:#150f1e;--fg:#fff6ea;--dim:#b9a7be;--line:#ffffff2b;--panel:#ffffff14;--acc:#ff6a2b}
+body.day{--bg:#f2ede4;--fg:#1d1a1c;--dim:#6a625a;--line:#1d1a1c26;--panel:#ffffffb3;--acc:#d9480f}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.45 Inter,system-ui,sans-serif;transition:background .9s,color .9s}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}#stage canvas{width:100%;height:100%;display:block}
+#stage.sides{-webkit-mask-image:linear-gradient(90deg,transparent,#0003 4%,#000b 11%,#000 18%,#000 82%,#000b 89%,#0003 96%,transparent);mask-image:linear-gradient(90deg,transparent,#0003 4%,#000b 11%,#000 18%,#000 82%,#000b 89%,#0003 96%,transparent)}
+#stage.fade{-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 88%,transparent)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.side{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));transition:opacity .5s}
+#info{left:32px;width:250px}#info h1{font-size:25px;line-height:1.12;letter-spacing:-.03em;font-weight:700;margin-bottom:8px}#info p{color:var(--dim);font-size:14px}
+#speed{margin-top:14px;font-variant-numeric:tabular-nums;min-height:21px;color:var(--fg)}
+#deep{margin-top:12px;padding:5px 0;text-align:left;border-bottom:1px solid transparent}#deep:hover:enabled{border-color:currentColor}#deep:disabled{cursor:default;color:var(--dim)}
+#ctl{right:32px;width:280px}.try{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:14px}
+.try span{color:var(--dim);font-size:14px;margin-bottom:4px}.try button{padding:5px 0;text-align:left;border-bottom:1px solid transparent}.try button:hover{border-color:currentColor}
+form{display:flex;gap:8px}input{flex:1;min-width:0;height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}input::placeholder{color:var(--dim)}
+#mic{width:46px;height:46px;border-radius:14px;background:var(--fg);color:var(--bg);display:grid;place-items:center;flex:none}#mic[aria-pressed=true]{background:var(--panel);color:var(--fg)}
+#mic svg{width:20px}#mic .off{display:none}#mic[aria-pressed=true] .off{display:block}
+#gate{position:absolute;inset:auto 0 max(1.6vh,14px);display:grid;justify-items:center;gap:10px;text-align:center;transition:opacity .5s}
+#go{height:52px;min-width:210px;padding:0 30px;border-radius:18px;background:#fff6ea;color:#1d1a1c;font-weight:650;font-size:18px;position:relative;overflow:hidden}
+#go i{position:absolute;inset:0;background:var(--acc);opacity:.35;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}#go b{position:relative;font-weight:inherit}
+#gate p{color:var(--dim);font-size:14px;max-width:440px;padding:0 20px}
+#cap{display:none;position:absolute;left:16px;right:16px;text-align:center;font-weight:650;font-size:21px;line-height:1.25;letter-spacing:-.02em}#cap small{display:block;font-size:14px;font-weight:500;color:var(--dim);letter-spacing:0;margin-top:6px}
+body.off .side,body.on #gate{opacity:0;pointer-events:none;visibility:hidden}
+@media(max-width:1180px){#info{display:none}}
+@media(max-width:900px){#ctl{left:16px;right:16px;width:auto}.try{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:18px;white-space:nowrap}.try span{display:none}#cap{display:block}}
+</style></head><body class="off">
+<div id="stage"><canvas aria-label="Pip, an orange robot at a support desk with four messages floating around it"></canvas></div>
+<div id="cap" aria-hidden="true"></div>
+<section class="side" id="info"><h1>Talk to Pip</h1><p>Pip listens, thinks and answers inside this tab. Your voice never leaves your device.</p><button id="deep" hidden>Switch on the deep brain (258 MB)</button><p id="speed" role="status"></p></section>
+<section class="side" id="ctl"><div class="try"><span>Try saying</span><button>Refund Maya and send Tom his invoice</button><button>What’s wrong with Leo’s export?</button><button>Turn the lights on</button></div>
+<form><input id="txt" autocomplete="off" aria-label="Type to Pip" placeholder="Or type to Pip"><button type="button" id="mic" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="off" d="M4 4l16 16"/></svg></button></form></section>
+<section id="gate"><button id="go"><i></i><b>Wake Pip up</b></button><p id="note">Uses your microphone. About 100 MB downloads once, then Pip runs on your device.</p></section>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script src="https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.49.4/rive.js"></script>
+<script type="module" src="app.js"></script></body></html>
